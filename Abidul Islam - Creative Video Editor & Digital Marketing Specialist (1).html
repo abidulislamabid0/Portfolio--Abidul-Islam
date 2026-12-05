@@ -1,0 +1,1756 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abidul Islam | Creative Video Editor & Digital Marketing Specialist</title>
+  <meta name="description" content="3D Motion Graphics & Video Editing Portfolio of Abidul Islam — Creative Video Editor & Digital Marketing Specialist in Faridpur, Bangladesh." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Three.js for Subtle 3D Studio Ornaments -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+            display: ['"Space Grotesk"', '"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            crimson: {
+              50: '#FFF1F2',
+              100: '#FFE4E6',
+              200: '#FECDD3',
+              300: '#FDA4AF',
+              400: '#FB7185',
+              500: '#FF5A65',
+              600: '#E11D48',
+              700: '#BE123C',
+              800: '#991B1B',
+              900: '#881337',
+            },
+          },
+          boxShadow: {
+            'studio': '0 20px 50px -12px rgba(225, 29, 72, 0.14), 0 4px 20px -2px rgba(17, 19, 24, 0.05)',
+            'studio-lg': '0 30px 70px -15px rgba(225, 29, 72, 0.22), 0 10px 30px -5px rgba(17, 19, 24, 0.08)',
+            'glass': '0 8px 32px 0 rgba(225, 29, 72, 0.09)',
+          },
+          animation: {
+            'marquee': 'marquee 30s linear infinite',
+            'logo-marquee': 'marquee 36s linear infinite',
+            'float-slow': 'floatSlow 7s ease-in-out infinite',
+            'float-reverse': 'floatReverse 8s ease-in-out infinite',
+          },
+          keyframes: {
+            marquee: {
+              '0%': { transform: 'translateX(0%)' },
+              '100%': { transform: 'translateX(-50%)' },
+            },
+            floatSlow: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-10px)' },
+            },
+            floatReverse: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(10px)' },
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FFF9F9;
+      color: #111318;
+      overflow-x: hidden;
+    }
+
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .tilt-wrapper {
+      perspective: 1100px;
+    }
+
+    .tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+    }
+
+    .marquee-container:hover .animate-marquee,
+    .marquee-container:hover .animate-logo-marquee {
+      animation-play-state: paused;
+    }
+
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+    }
+
+    .reveal-up.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-crimson-600 selection:text-white relative">
+
+  <!-- Ambient 3D Studio Motion Canvas -->
+  <canvas id="studio-3d-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-85"></canvas>
+
+  <!-- 1. STICKY GLASS NAVBAR -->
+  <header class="sticky top-0 z-50 px-4 sm:px-6 lg:px-8 pt-3">
+    <nav class="max-w-7xl mx-auto glass-panel rounded-2xl shadow-glass px-4 sm:px-6 py-3 flex items-center justify-between border border-rose-100/90">
+      <!-- Brand Mark with Abidul's Photo -->
+      <a href="#top" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl overflow-hidden bg-gradient-to-br from-crimson-500 to-crimson-700 border-2 border-crimson-500/80 shadow-md group-hover:scale-105 transition-transform shrink-0 flex items-center justify-center relative">
+          <img
+            src="https://drive.google.com/thumbnail?id=1Tj1qQYkhe-gEsXZi6j1CGjoRnAN_JoJ3&sz=w400"
+            alt="Abidul Islam"
+            onerror="this.onerror=null; this.src='https://placehold.co/200x200/E11D48/FFFFFF?text=Abidul';"
+            class="w-full h-full object-cover object-center"
+          />
+        </div>
+        <div class="flex flex-col">
+          <span class="font-display font-extrabold text-lg tracking-tight text-gray-950 leading-none">
+            ABIDUL ISLAM<span class="text-crimson-600">.</span>
+          </span>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-gray-500 mt-0.5">
+            VIDEO EDITOR & MARKETER
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <div class="hidden md:flex items-center gap-1 lg:gap-2 bg-rose-50/80 p-1 rounded-xl border border-rose-100">
+        <a href="#portfolio" class="px-3.5 py-1.5 rounded-lg text-sm font-bold text-gray-700 hover:text-crimson-600 hover:bg-white transition-all">Portfolio</a>
+        <a href="#work-samples" class="px-3.5 py-1.5 rounded-lg text-sm font-bold text-gray-700 hover:text-crimson-600 hover:bg-white transition-all">Work Samples</a>
+        <a href="#software" class="px-3.5 py-1.5 rounded-lg text-sm font-bold text-gray-700 hover:text-crimson-600 hover:bg-white transition-all">Software</a>
+        <a href="#journey" class="px-3.5 py-1.5 rounded-lg text-sm font-bold text-gray-700 hover:text-crimson-600 hover:bg-white transition-all">Journey</a>
+      </div>
+
+      <!-- CTA & Mobile Toggle -->
+      <div class="flex items-center gap-2.5">
+        <a href="https://drive.google.com/drive/folders/1M1jh0hgAljJnFlue-B-4Wb-LcWy0eY9Q" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-crimson-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 transition-all">
+          <i data-lucide="folder-open" class="w-3.5 h-3.5"></i>
+          Drive Archive
+        </a>
+        <button onclick="openContactModal()" class="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-crimson-500 via-crimson-600 to-crimson-800 hover:brightness-110 shadow-md hover:shadow-studio transform hover:-translate-y-0.5 transition-all">
+          <span>Hire Me</span>
+          <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+        </button>
+        <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-xl bg-rose-50 text-gray-900 hover:text-crimson-600">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden max-w-7xl mx-auto mt-2 glass-panel rounded-2xl p-4 shadow-studio border border-rose-100">
+      <div class="flex flex-col gap-2">
+        <a href="#portfolio" class="mobile-nav-link px-4 py-2.5 rounded-xl font-bold text-gray-800 hover:bg-rose-50 hover:text-crimson-600">Portfolio</a>
+        <a href="#work-samples" class="mobile-nav-link px-4 py-2.5 rounded-xl font-bold text-gray-800 hover:bg-rose-50 hover:text-crimson-600">Work Samples</a>
+        <a href="#software" class="mobile-nav-link px-4 py-2.5 rounded-xl font-bold text-gray-800 hover:bg-rose-50 hover:text-crimson-600">Software</a>
+        <a href="#journey" class="mobile-nav-link px-4 py-2.5 rounded-xl font-bold text-gray-800 hover:bg-rose-50 hover:text-crimson-600">Journey</a>
+        <a href="https://drive.google.com/drive/folders/1M1jh0hgAljJnFlue-B-4Wb-LcWy0eY9Q" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl font-bold text-crimson-600 bg-rose-50 flex items-center gap-2">
+          <i data-lucide="external-link" class="w-4 h-4"></i> Open Full Google Drive
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="relative z-10">
+
+    <!-- 2. HERO + PRIMARY PORTFOLIO AT THE VERY TOP -->
+    <section id="portfolio" class="pt-7 pb-16 sm:pt-10 sm:pb-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+      <!-- Decorative Orbital Thin Arcs & 4-Point Sparkles -->
+      <svg class="hidden md:block absolute top-6 left-4 w-44 h-44 text-crimson-300/60 pointer-events-none" viewBox="0 0 200 200" fill="none">
+        <path d="M 10,160 A 150,150 0 0,1 160,10" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 5" />
+        <path d="M 135 28 L 139 40 L 151 44 L 139 48 L 135 60 L 131 48 L 119 44 L 131 40 Z" fill="#FF5A65" fill-opacity="0.45" />
+      </svg>
+      <svg class="hidden md:block absolute top-10 right-4 w-44 h-44 text-crimson-300/60 pointer-events-none" viewBox="0 0 200 200" fill="none">
+        <path d="M 40,10 A 150,150 0 0,1 190,160" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 5" />
+        <path d="M 65 28 L 69 40 L 81 44 L 69 48 L 65 60 L 61 48 L 49 44 L 61 40 Z" fill="#E11D48" fill-opacity="0.45" />
+      </svg>
+
+      <div class="max-w-7xl mx-auto">
+
+        <!-- Clean Headline & Status Badges -->
+        <div class="text-center max-w-4xl mx-auto">
+          <div class="inline-flex flex-wrap items-center justify-center gap-2 sm:gap-3 px-4 py-1.5 rounded-full bg-white/95 border border-rose-200 shadow-sm mb-5">
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold text-gray-800">
+              <span class="w-2 h-2 rounded-full bg-crimson-600 animate-ping"></span>
+              Faridpur, Bangladesh
+            </span>
+            <span class="text-rose-300">•</span>
+            <span class="inline-flex items-center gap-1 text-xs font-bold text-crimson-600">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+              AI-Assisted Workflow
+            </span>
+            <span class="text-rose-300">•</span>
+            <span class="text-xs font-bold text-gray-800">3+ Years Experience</span>
+          </div>
+
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl tracking-tight text-gray-950 leading-[1.08]">
+            Hi, I’m <span class="bg-gradient-to-r from-crimson-500 via-crimson-600 to-crimson-800 bg-clip-text text-transparent">Abidul Islam</span> —
+            <span class="block mt-1 text-2xl sm:text-4xl lg:text-[42px] text-gray-900">
+              Creative Video Editor & Digital Marketing Specialist
+            </span>
+          </h1>
+
+          <p class="mt-3.5 text-sm sm:text-base lg:text-lg text-gray-600 max-w-2xl mx-auto font-medium">
+            Here is my featured portfolio reel — explore selected client edits, commercial campaigns, and visual storytelling below.
+          </p>
+        </div>
+
+        <!-- CENTERPIECE HERO STAGE: PRIMARY PORTFOLIO VIDEO AT THE VERY TOP -->
+        <div id="hero-stage-shell" class="mt-7 sm:mt-9 max-w-5xl mx-auto transition-all duration-500">
+          <div class="tilt-wrapper">
+            <div class="tilt-card rounded-3xl p-3 sm:p-5 bg-gradient-to-br from-white via-rose-50/80 to-white border-2 border-rose-200/90 shadow-studio-lg relative">
+
+              <!-- Top Studio Bar -->
+              <div class="flex flex-wrap items-center justify-between gap-3 pb-3.5 px-1 sm:px-2 border-b border-rose-100">
+                <div class="flex items-center gap-2.5">
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-3 h-3 rounded-full bg-crimson-500"></span>
+                    <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                    <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-lg bg-gradient-to-r from-crimson-600 to-crimson-700 text-white text-[11px] font-extrabold uppercase tracking-wider shadow-sm">
+                    ★ Portfolio
+                  </span>
+                  <span class="hidden sm:inline font-mono text-xs font-bold text-gray-500">
+                    ABIDUL ISLAM • MY PORTFOLIO
+                  </span>
+                </div>
+
+                <div class="flex items-center gap-2">
+                  <button
+                    onclick="openFullscreenModal('https://drive.google.com/file/d/1Tj1qQYkhe-gEsXZi6j1CGjoRnAN_JoJ3/preview', 'Abidul Islam — My Portfolio', 'Featured Video Editing & Motion Graphics Portfolio (16:9 Widescreen)')"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-crimson-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 transition-all"
+                  >
+                    <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                    <span>Expand</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Main Portfolio Video Frame (1Tj1qQYkhe-gEsXZi6j1CGjoRnAN_JoJ3) -->
+              <div class="mt-3.5 relative rounded-2xl overflow-hidden bg-gray-950 aspect-video shadow-inner border border-rose-200/70">
+                <iframe
+                  id="main-portfolio-iframe"
+                  src="https://drive.google.com/file/d/1Tj1qQYkhe-gEsXZi6j1CGjoRnAN_JoJ3/preview"
+                  class="w-full h-full border-0"
+                  allow="autoplay; fullscreen"
+                  allowfullscreen
+                  title="Abidul Islam — My Portfolio"
+                ></iframe>
+              </div>
+
+              <!-- Bottom Caption Bar -->
+              <div class="mt-3.5 px-1 sm:px-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                <div>
+                  <h2 class="font-display font-extrabold text-base sm:text-lg text-gray-950">
+                    Abidul Islam — My Portfolio
+                  </h2>
+                </div>
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <a
+                    href="#work-samples"
+                    class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-crimson-500 to-crimson-700 text-white text-xs font-bold shadow-sm hover:shadow-md shrink-0 transition-all"
+                  >
+                    <span>Explore Work Samples</span>
+                    <i data-lucide="arrow-down" class="w-3.5 h-3.5"></i>
+                  </a>
+                  <button
+                    onclick="openContactModal()"
+                    class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-gray-950 hover:bg-crimson-600 text-white text-xs font-bold shadow-sm shrink-0 transition-all"
+                  >
+                    <span>Hire Me</span>
+                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DIRECTLY BENEATH MAIN VIDEO: 4 PROVEN TRACK RECORD 3D GLASS STAT CARDS -->
+        <div class="mt-10 sm:mt-12 max-w-5xl mx-auto">
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
+            <!-- Stat 1 -->
+            <div class="tilt-wrapper">
+              <div class="tilt-card glass-panel rounded-2xl sm:rounded-3xl p-5 sm:p-6 border border-rose-200/80 shadow-studio text-center">
+                <div class="w-10 h-10 rounded-xl bg-rose-50 text-crimson-600 flex items-center justify-center mx-auto mb-3 border border-rose-100">
+                  <i data-lucide="folder-check" class="w-5 h-5"></i>
+                </div>
+                <div class="font-display font-extrabold text-3xl sm:text-4xl text-crimson-600">60+</div>
+                <p class="mt-1.5 text-xs sm:text-sm font-bold text-gray-800">Completed Client Projects</p>
+              </div>
+            </div>
+
+            <!-- Stat 2 -->
+            <div class="tilt-wrapper">
+              <div class="tilt-card glass-panel rounded-2xl sm:rounded-3xl p-5 sm:p-6 border border-rose-200/80 shadow-studio text-center">
+                <div class="w-10 h-10 rounded-xl bg-rose-50 text-crimson-600 flex items-center justify-center mx-auto mb-3 border border-rose-100">
+                  <i data-lucide="handshake" class="w-5 h-5"></i>
+                </div>
+                <div class="font-display font-extrabold text-3xl sm:text-4xl text-crimson-600">9+</div>
+                <p class="mt-1.5 text-xs sm:text-sm font-bold text-gray-800">Brand Collaborations</p>
+              </div>
+            </div>
+
+            <!-- Stat 3 -->
+            <div class="tilt-wrapper">
+              <div class="tilt-card glass-panel rounded-2xl sm:rounded-3xl p-5 sm:p-6 border border-rose-200/80 shadow-studio text-center">
+                <div class="w-10 h-10 rounded-xl bg-rose-50 text-crimson-600 flex items-center justify-center mx-auto mb-3 border border-rose-100">
+                  <i data-lucide="award" class="w-5 h-5"></i>
+                </div>
+                <div class="font-display font-extrabold text-3xl sm:text-4xl text-crimson-600">3+</div>
+                <p class="mt-1.5 text-xs sm:text-sm font-bold text-gray-800">Years of Experience</p>
+              </div>
+            </div>
+
+            <!-- Stat 4 -->
+            <div class="tilt-wrapper">
+              <div class="tilt-card glass-panel rounded-2xl sm:rounded-3xl p-5 sm:p-6 border border-rose-200/80 shadow-studio text-center">
+                <div class="w-10 h-10 rounded-xl bg-rose-50 text-crimson-600 flex items-center justify-center mx-auto mb-3 border border-rose-100">
+                  <i data-lucide="eye" class="w-5 h-5"></i>
+                </div>
+                <div class="font-display font-extrabold text-3xl sm:text-4xl text-crimson-600">Millions</div>
+                <p class="mt-1.5 text-xs sm:text-sm font-bold text-gray-800">Views & Reach Across Digital Platforms</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- KINETIC CORAL-CRIMSON MARQUEE RIBBON -->
+    <div class="py-3.5 bg-gradient-to-r from-crimson-500 via-crimson-600 to-crimson-800 text-white overflow-hidden shadow-md marquee-container border-y border-rose-300/30">
+      <div class="flex whitespace-nowrap animate-marquee font-display font-bold text-xs sm:text-sm tracking-widest uppercase">
+        <div class="flex items-center gap-8 mx-4">
+          <span>PORTFOLIO</span>
+          <span class="text-rose-200">✦</span>
+          <span>SHORT-FORM VIRAL SHORTS</span>
+          <span class="text-rose-200">✦</span>
+          <span>TALKING HEAD RETENTION</span>
+          <span class="text-rose-200">✦</span>
+          <span>FACELESS DOCUMENTARIES</span>
+          <span class="text-rose-200">✦</span>
+          <span>REAL ESTATE & COMMERCIALS</span>
+          <span class="text-rose-200">✦</span>
+          <span>PODCAST & CORPORATE FILMS</span>
+          <span class="text-rose-200">✦</span>
+          <span>WEDDING & EVENT HIGHLIGHTS</span>
+          <span class="text-rose-200">✦</span>
+        </div>
+        <div class="flex items-center gap-8 mx-4" aria-hidden="true">
+          <span>PORTFOLIO</span>
+          <span class="text-rose-200">✦</span>
+          <span>SHORT-FORM VIRAL SHORTS</span>
+          <span class="text-rose-200">✦</span>
+          <span>TALKING HEAD RETENTION</span>
+          <span class="text-rose-200">✦</span>
+          <span>FACELESS DOCUMENTARIES</span>
+          <span class="text-rose-200">✦</span>
+          <span>REAL ESTATE & COMMERCIALS</span>
+          <span class="text-rose-200">✦</span>
+          <span>PODCAST & CORPORATE FILMS</span>
+          <span class="text-rose-200">✦</span>
+          <span>WEDDING & EVENT HIGHLIGHTS</span>
+          <span class="text-rose-200">✦</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. WORK SAMPLES SECTION (3D ORBITAL ARC SWITCHER + ALL 11 CATEGORIES BENTO GRID) -->
+    <section id="work-samples" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+      <!-- Dynamic Soft Radial Aura -->
+      <div id="orbital-aura" class="absolute inset-0 pointer-events-none transition-all duration-700 opacity-75" style="background: radial-gradient(circle at 50% 25%, rgba(255, 90, 101, 0.16), transparent 60%);"></div>
+
+      <div class="max-w-7xl mx-auto relative z-10 reveal-up">
+        <!-- Section Header -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div>
+            <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-rose-100 text-crimson-700 text-xs font-extrabold uppercase tracking-wider mb-3">
+              <i data-lucide="orbit" class="w-3.5 h-3.5"></i>
+              Previous Client Work
+            </span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-gray-950 tracking-tight">
+              My Previous <span class="text-crimson-600">Client Work</span>
+            </h2>
+          </div>
+
+          <!-- Orbital Prev / Next Controls -->
+          <div class="flex items-center gap-3 shrink-0">
+            <button id="orbital-prev" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white hover:bg-rose-50 text-gray-900 font-bold text-xs sm:text-sm border border-rose-200 shadow-sm active:scale-95 transition-all">
+              <i data-lucide="chevron-left" class="w-4 h-4 text-crimson-600"></i>
+              PREV
+            </button>
+            <div class="px-3.5 py-2 rounded-xl bg-rose-50 border border-rose-200 font-mono text-xs font-extrabold text-crimson-700">
+              <span id="orbital-counter">01</span> / 11
+            </div>
+            <button id="orbital-next" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-gradient-to-r from-crimson-500 to-crimson-700 hover:brightness-110 text-white font-bold text-xs sm:text-sm shadow-md active:scale-95 transition-all">
+              NEXT
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3A. INTERACTIVE 3D ORBITAL ARC CATEGORY SWITCHER -->
+        <div class="mb-16">
+          <!-- Curved SVG Orbital Arc -->
+          <div class="relative pt-1 pb-3">
+            <svg class="w-full h-12 overflow-visible pointer-events-none hidden lg:block" viewBox="0 0 1000 50" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="crimsonArcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#FDA4AF" stop-opacity="0.25" />
+                  <stop offset="50%" stop-color="#E11D48" stop-opacity="0.9" />
+                  <stop offset="100%" stop-color="#FDA4AF" stop-opacity="0.25" />
+                </linearGradient>
+              </defs>
+              <path d="M 30,45 Q 500,-12 970,45" fill="none" stroke="url(#crimsonArcGrad)" stroke-width="2" stroke-dasharray="6 6" />
+            </svg>
+
+            <!-- Clickable Category Pills across all 11 categories -->
+            <div id="orbital-pills-container" class="flex flex-wrap items-center justify-center gap-2 lg:-mt-7 relative z-10">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Active 3D Stage Preview Card -->
+          <div class="mt-6 tilt-wrapper">
+            <div class="tilt-card glass-panel rounded-3xl p-5 sm:p-8 shadow-studio-lg border border-rose-200/90 grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+              <!-- Left: Active Category Details -->
+              <div class="lg:col-span-5 space-y-4">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span id="stage-index-tag" class="px-3 py-1 rounded-lg bg-crimson-600 text-white text-xs font-extrabold uppercase tracking-wider">
+                    01 / 11
+                  </span>
+                  <span id="stage-category-tag" class="px-3 py-1 rounded-lg bg-rose-50 border border-rose-200 text-crimson-700 text-xs font-extrabold uppercase">
+                    Short-Form Edit Sample
+                  </span>
+                  <span id="stage-aspect-tag" class="px-2.5 py-1 rounded-lg bg-gray-100 text-gray-700 text-[11px] font-bold">
+                    9:16 VERTICAL
+                  </span>
+                </div>
+
+                <h3 id="stage-title" class="font-display font-extrabold text-2xl sm:text-3xl text-gray-950 leading-tight">
+                  Dynamic Viral Shorts Cut
+                </h3>
+
+                <p id="stage-description" class="text-sm sm:text-base text-gray-600 leading-relaxed">
+                  Fast-paced vertical short engineered with immediate visual hooks, rhythmic sound effects, punch-in zooms, and high-contrast dynamic subtitles.
+                </p>
+
+                <div class="flex flex-wrap gap-2 pt-1" id="stage-tags">
+                  <!-- Populated by JS -->
+                </div>
+
+                <div class="pt-2 flex flex-wrap items-center gap-3">
+                  <button id="stage-expand-btn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gray-950 hover:bg-crimson-600 text-white text-xs font-bold shadow-sm transition-colors">
+                    <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                    Expand Video
+                  </button>
+                  <a id="stage-drive-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white hover:bg-rose-50 text-crimson-700 border border-rose-200 text-xs font-bold transition-colors">
+                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                    Open in Drive
+                  </a>
+                </div>
+              </div>
+
+              <!-- Right: Active 3D Stage Video Player -->
+              <div class="lg:col-span-7 flex justify-center">
+                <div id="stage-frame-wrapper" class="w-full max-w-[320px] aspect-[9/16] rounded-2xl overflow-hidden bg-gray-950 shadow-studio border-2 border-white transition-all duration-300">
+                  <iframe
+                    id="stage-iframe"
+                    src="https://drive.google.com/file/d/1wrDA7jHiiGhwpvzAkHuVLPwWTb7ANXwA/preview"
+                    class="w-full h-full border-0"
+                    allow="autoplay; fullscreen"
+                    allowfullscreen
+                    loading="lazy"
+                    title="3D Stage Category Video"
+                  ></iframe>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3B. CLEAN FILTERABLE BENTO SHOWCASE GRID (ALL 11 CATEGORIES) -->
+        <div class="pt-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+            <div>
+              <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-gray-950">
+                Complete <span class="text-crimson-600">11-Category</span> Video Grid
+              </h3>
+              <p class="text-xs sm:text-sm text-gray-600 mt-0.5">
+                Including edits for <strong class="text-gray-900">Montage Motion</strong>, <strong class="text-gray-900">Chaiwala</strong>, <strong class="text-gray-900">Apple Box Faridpur</strong>, and top content creators & influencers reaching millions of views.
+              </p>
+            </div>
+
+            <!-- Format / Group Filter Tabs -->
+            <div id="bento-filters" class="flex flex-wrap gap-2">
+              <button data-filter="all" class="bento-filter-btn px-4 py-2 rounded-xl text-xs font-extrabold bg-crimson-600 text-white shadow-sm transition-all">
+                All Categories (11)
+              </button>
+              <button data-filter="vertical" class="bento-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-gray-700 hover:bg-rose-50 border border-rose-200 transition-all">
+                9:16 Vertical Shorts (7)
+              </button>
+              <button data-filter="widescreen" class="bento-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-gray-700 hover:bg-rose-50 border border-rose-200 transition-all">
+                16:9 Widescreen Films (4)
+              </button>
+            </div>
+          </div>
+
+          <!-- Vertical 9:16 Grid (Items 1 to 7) -->
+          <div id="vertical-bento-section" class="mb-10">
+            <div class="flex items-center gap-2 mb-4">
+              <span class="w-2.5 h-2.5 rounded-full bg-crimson-600"></span>
+              <h4 class="font-display font-bold text-sm uppercase tracking-wider text-gray-700">
+                Short-Form & Vertical Showcase (9:16 Reels / Shorts)
+              </h4>
+            </div>
+            <div id="vertical-bento-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Widescreen 16:9 Grid (Items 8 to 11) -->
+          <div id="widescreen-bento-section">
+            <div class="flex items-center gap-2 mb-4">
+              <span class="w-2.5 h-2.5 rounded-full bg-crimson-600"></span>
+              <h4 class="font-display font-bold text-sm uppercase tracking-wider text-gray-700">
+                Long-Form, Documentary, Podcast & Event Productions (16:9 Widescreen)
+              </h4>
+            </div>
+            <div id="widescreen-bento-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Full Archive on Google Drive CTA Banner -->
+          <div class="mt-12 p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-rose-50 via-white to-rose-50 border border-rose-200 shadow-studio flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="flex items-start sm:items-center gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-crimson-500 to-crimson-700 text-white flex items-center justify-center shrink-0 shadow-md">
+                <i data-lucide="folder-kanban" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <h4 class="font-display font-extrabold text-lg sm:text-xl text-gray-950">
+                  Want to explore more client videos across every folder?
+                </h4>
+                <p class="text-xs sm:text-sm text-gray-600 mt-0.5">
+                  Browse the complete organized Google Drive repository with raw-to-final comparisons, restaurant promos, and social campaigns.
+                </p>
+              </div>
+            </div>
+            <a
+              href="https://drive.google.com/drive/folders/1M1jh0hgAljJnFlue-B-4Wb-LcWy0eY9Q"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-gray-950 hover:bg-crimson-600 text-white font-bold text-sm shadow-md transition-all shrink-0"
+            >
+              <span>View Full Archive on Google Drive</span>
+              <i data-lucide="external-link" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ANIMATED BRAND & CLIENT LOGO MARQUEE -->
+    <section id="brands" class="py-16 sm:py-20 bg-white/80 border-y border-rose-100 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-10 reveal-up">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-rose-100 text-crimson-700 text-xs font-extrabold uppercase tracking-wider mb-2.5">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+          Trusted Partners & Creators
+        </span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-gray-950">
+          Brands & Organizations <span class="text-crimson-600">Worked With</span>
+        </h2>
+        <p class="mt-3 inline-flex flex-wrap items-center justify-center gap-2 px-4 py-2 rounded-2xl bg-rose-50/90 border border-rose-200/80 text-xs sm:text-sm font-bold text-gray-800">
+          <i data-lucide="trending-up" class="w-4 h-4 text-crimson-600"></i>
+          <span>Trusted by Content Creators & Influencers — Generating Millions of Organic Views</span>
+        </p>
+      </div>
+
+      <!-- Infinite Seamless Logo Marquee Carousel -->
+      <div class="relative w-full overflow-hidden py-3 marquee-container">
+        <!-- Soft Left/Right Edge Fade Masks -->
+        <div class="hidden sm:block absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-[#FFF9F9] to-transparent z-10 pointer-events-none"></div>
+        <div class="hidden sm:block absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-[#FFF9F9] to-transparent z-10 pointer-events-none"></div>
+
+        <div class="flex w-max animate-logo-marquee items-center gap-5 px-4">
+          <!-- Primary Track (All 10 Uploaded Brand & Organization Logos) -->
+          <div class="flex items-center gap-5 shrink-0">
+            <!-- 1. Faridpur Apollo Orthopedic Care -->
+            <div class="h-28 w-48 sm:w-52 rounded-2xl bg-white border border-rose-100 shadow-studio p-3.5 flex items-center justify-center hover:-translate-y-1 transition-transform">
+              <img src="13372.jpg" alt="Faridpur Apollo Orthopedic Care" onerror="this.onerror=null; this.src='https://placehold.co/180x80/FFF1F2/E11D48?text=Apollo+Care';" class="max-h-20 w-auto object-contain" />
+            </div>
+
+            <!-- 2. Smart View bd -->
+            <div class="h-28 w-48 sm:w-52 rounded-2xl bg-white border border-rose-100 shadow-studio p-3.5 flex items-center justify-center hover:-translate-y-1 transition-transform">
+              <img src="13371.jpg" alt="Smart View bd" onerror="this.onerror=null; this.src='https://placehold.co/180x80/FFF1F2/E11D48?text=Smart+View+bd';" class="max-h-20 w-auto object-contain" />
+            </div>
+
+            <!-- 3. Kacchi Bari -->
+            <div class="h-28 w-48 sm:w-52 rounded-2xl bg-white border border-rose-100 shadow-studio p-3.5 flex items-center justify-center hover:-translate-y-1 transition-transform">
+              <img src="13370.jpg" alt="Kacchi Bari" onerror="this.onerror=null; this.src='https://placehold.co/180x80/FFF1F2/E11D48?text=Kacchi+Bari';" class="max-h-20 w-auto object-contain" />
+            </div>
+
+            <!-- 4. Chaiwala -->
+            <div class="h-28 w-48 sm:w-52 rounded-2xl bg-white border border-rose-100 shadow-studio p-3.5 flex items-center justify-center hover:-translate-y-1 transition-transform">
+              <img src="13369.jpg" alt="Chaiwala" onerror="this.onerror=null; this.src='https://placehold.co/180x80/FFF1F2/E11D48?text=Chaiwala';" class="max-h-20 w-auto object-contain" />
+            </div>
+
+            <!-- 5. Pizza Bari Faridpur -->
+            <div class="h-28 w-48 sm:w-52 rounded-2xl bg-white border border-rose-100 shadow-studio p-3.5 flex items-center justify-center hover:-translate-y-1 transition-transform">
+              <img src="13368.jpg" alt="Pizza Bari Faridpur" onerror="this.onerror=null; this.src='https://placehold.co/180x80/FFF1F2/E11D48?text=Pizza+Bari';" class="max-h-20 w-auto object-contain rounded-xl" />
+            </div>
+
+            <!-- 6. Prime Career Care -->
+            <div class="h-28 w-48 sm:w-52 rounded-2xl bg-white border border-rose-100 shadow-studio p-3.5 flex items-center justify-center hover:-translate-y-1 transition-transform">
+              <img src="13367.jpg" alt="Prime Career Care" onerror="this.onerror=null; this.src='https://placehold.co/180x80/FFF1F2/E11D48?text=Prime+Career';" class="max-h-20 w-auto object-contain rounded-xl" />
+            </div>
+
+            <!-- 7. Faridpur Tour & Travel -->
+            <div class="h-28 w-48 sm:w-52 rounded-2xl bg-white border border-rose-100 shadow-studio p-3.5 flex items-center justify-center hover:-translate-y-1 transition-transform">
+              <img src="13365.jpg" alt="Faridpur Tour & Travel" onerror="this.onerror=null; this.src='https://placehold.co/180x80/FFF1F2/E11D48?text=Faridpur+Travel';" class="max-h-20 w-auto object-contain" />
+            </div>
+
+            <!-- 8. ASB Network -->
+            <div class="h-28 w-48 sm:w-52 rounded-2xl bg-white border border-rose-100 shadow-studio p-3.5 flex items-center justify-center hover:-translate-y-1 transition-transform">
+              <img src="13366.jpg" alt="ASB Network" onerror="this.onerror=null; this.src='https://placehold.co/180x80/FFF1F2/E11D48?text=ASB+Network';" class="max-h-20 w-auto object-contain rounded-xl" />
+            </div>
+
+            <!-- 9. Songjog Foundation -->
+            <div class="h-28 w-48 sm:w-52 rounded-2xl bg-white border border-rose-100 shadow-studio p-3.5 flex items-center justify-center hover:-translate-y-1 transition-transform">
+              <img src="13376.jpg" alt="Songjog Foundation" onerror="this.onerror=null; this.src='https://placehold.co/180x80/FFF1F2/E11D48?text=Songjog+Foundation';" class="max-h-20 w-auto object-contain rounded-xl" />
+            </div>
+
+            <!-- 10. Proceed Academic Care -->
+            <div class="h-28 w-48 sm:w-52 rounded-2xl bg-white border border-rose-100 shadow-studio p-3.5 flex items-center justify-center hover:-translate-y-1 transition-transform">
+              <img src="13373.jpg" alt="Proceed Academic Care" onerror="this.onerror=null; this.src='https://placehold.co/180x80/FFF1F2/E11D48?text=Proceed+Academic';" class="max-h-20 w-auto object-contain" />
+            </div>
+          </div>
+
+          <!-- Duplicated Seamless Loop Track -->
+          <div class="flex items-center gap-5 shrink-0" aria-hidden="true">
+            <div class="h-28 w-48 sm:w-52 rounded-2xl bg-white border border-rose-100 shadow-studio p-3.5 flex items-center justify-center">
+              <img src="13372.jpg" alt="" onerror="this.onerror=null; this.src='https://placehold.co/180x80/FFF1F2/E11D48?text=Apollo+Care';" class="max-h-20 w-auto object-contain" />
+            </div>
+            <div class="h-28 w-48 sm:w-52 rounded-2xl bg-white border border-rose-100 shadow-studio p-3.5 flex items-center justify-center">
+              <img src="13371.jpg" alt="" onerror="this.onerror=null; this.src='https://placehold.co/180x80/FFF1F2/E11D48?text=Smart+View+bd';" class="max-h-20 w-auto object-contain" />
+            </div>
+            <div class="h-28 w-48 sm:w-52 rounded-2xl bg-white border border-rose-100 shadow-studio p-3.5 flex items-center justify-center">
+              <img src="13370.jpg" alt="" onerror="this.onerror=null; this.src='https://placehold.co/180x80/FFF1F2/E11D48?text=Kacchi+Bari';" class="max-h-20 w-auto object-contain" />
+            </div>
+            <div class="h-28 w-48 sm:w-52 rounded-2xl bg-white border border-rose-100 shadow-studio p-3.5 flex items-center justify-center">
+              <img src="13369.jpg" alt="" onerror="this.onerror=null; this.src='https://placehold.co/180x80/FFF1F2/E11D48?text=Chaiwala';" class="max-h-20 w-auto object-contain" />
+            </div>
+            <div class="h-28 w-48 sm:w-52 rounded-2xl bg-white border border-rose-100 shadow-studio p-3.5 flex items-center justify-center">
+              <img src="13368.jpg" alt="" onerror="this.onerror=null; this.src='https://placehold.co/180x80/FFF1F2/E11D48?text=Pizza+Bari';" class="max-h-20 w-auto object-contain rounded-xl" />
+            </div>
+            <div class="h-28 w-48 sm:w-52 rounded-2xl bg-white border border-rose-100 shadow-studio p-3.5 flex items-center justify-center">
+              <img src="13367.jpg" alt="" onerror="this.onerror=null; this.src='https://placehold.co/180x80/FFF1F2/E11D48?text=Prime+Career';" class="max-h-20 w-auto object-contain rounded-xl" />
+            </div>
+            <div class="h-28 w-48 sm:w-52 rounded-2xl bg-white border border-rose-100 shadow-studio p-3.5 flex items-center justify-center">
+              <img src="13365.jpg" alt="" onerror="this.onerror=null; this.src='https://placehold.co/180x80/FFF1F2/E11D48?text=Faridpur+Travel';" class="max-h-20 w-auto object-contain" />
+            </div>
+            <div class="h-28 w-48 sm:w-52 rounded-2xl bg-white border border-rose-100 shadow-studio p-3.5 flex items-center justify-center">
+              <img src="13366.jpg" alt="" onerror="this.onerror=null; this.src='https://placehold.co/180x80/FFF1F2/E11D48?text=ASB+Network';" class="max-h-20 w-auto object-contain rounded-xl" />
+            </div>
+            <div class="h-28 w-48 sm:w-52 rounded-2xl bg-white border border-rose-100 shadow-studio p-3.5 flex items-center justify-center">
+              <img src="13376.jpg" alt="" onerror="this.onerror=null; this.src='https://placehold.co/180x80/FFF1F2/E11D48?text=Songjog+Foundation';" class="max-h-20 w-auto object-contain rounded-xl" />
+            </div>
+            <div class="h-28 w-48 sm:w-52 rounded-2xl bg-white border border-rose-100 shadow-studio p-3.5 flex items-center justify-center">
+              <img src="13373.jpg" alt="" onerror="this.onerror=null; this.src='https://placehold.co/180x80/FFF1F2/E11D48?text=Proceed+Academic';" class="max-h-20 w-auto object-contain" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SOFTWARE & CORE SKILLS SECTION (POST-PRODUCTION, MOTION GRAPHICS & DIGITAL MARKETING) -->
+    <section id="software" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto reveal-up">
+        <!-- Software Header -->
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-rose-100 text-crimson-700 text-xs font-extrabold uppercase tracking-wider mb-2">
+            Post-Production & AI Stack
+          </span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-gray-950">
+            Software & <span class="text-crimson-600">Core Skills</span>
+          </h2>
+        </div>
+
+        <!-- 5 Software 3D Hover Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5">
+          <!-- Adobe Premiere Pro -->
+          <div class="tilt-wrapper">
+            <div class="tilt-card bg-white rounded-3xl p-5 border border-rose-100 shadow-studio">
+              <div class="w-11 h-11 rounded-2xl bg-rose-50 text-crimson-600 flex items-center justify-center mb-3.5 font-display font-extrabold text-lg border border-rose-200">
+                Pr
+              </div>
+              <h3 class="font-display font-bold text-base text-gray-950">Adobe Premiere Pro</h3>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-crimson-600">Advanced</span>
+              <div class="mt-3 h-1.5 w-full bg-rose-100 rounded-full overflow-hidden">
+                <div class="h-full bg-crimson-600 rounded-full w-[95%]"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CapCut -->
+          <div class="tilt-wrapper">
+            <div class="tilt-card bg-white rounded-3xl p-5 border border-rose-100 shadow-studio">
+              <div class="w-11 h-11 rounded-2xl bg-rose-50 text-crimson-600 flex items-center justify-center mb-3.5 font-display font-extrabold text-lg border border-rose-200">
+                Cc
+              </div>
+              <h3 class="font-display font-bold text-base text-gray-950">CapCut</h3>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-crimson-600">Advanced</span>
+              <div class="mt-3 h-1.5 w-full bg-rose-100 rounded-full overflow-hidden">
+                <div class="h-full bg-crimson-600 rounded-full w-[96%]"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Canva -->
+          <div class="tilt-wrapper">
+            <div class="tilt-card bg-white rounded-3xl p-5 border border-rose-100 shadow-studio">
+              <div class="w-11 h-11 rounded-2xl bg-rose-50 text-crimson-600 flex items-center justify-center mb-3.5 font-display font-extrabold text-lg border border-rose-200">
+                Cv
+              </div>
+              <h3 class="font-display font-bold text-base text-gray-950">Canva</h3>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-crimson-600">Advanced</span>
+              <div class="mt-3 h-1.5 w-full bg-rose-100 rounded-full overflow-hidden">
+                <div class="h-full bg-crimson-600 rounded-full w-[92%]"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Adobe Audition -->
+          <div class="tilt-wrapper">
+            <div class="tilt-card bg-white rounded-3xl p-5 border border-rose-100 shadow-studio">
+              <div class="w-11 h-11 rounded-2xl bg-rose-50 text-crimson-600 flex items-center justify-center mb-3.5 font-display font-extrabold text-lg border border-rose-200">
+                Au
+              </div>
+              <h3 class="font-display font-bold text-base text-gray-950">Adobe Audition</h3>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-crimson-600">Intermediate</span>
+              <div class="mt-3 h-1.5 w-full bg-rose-100 rounded-full overflow-hidden">
+                <div class="h-full bg-crimson-500 rounded-full w-[78%]"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- DaVinci Resolve -->
+          <div class="tilt-wrapper col-span-2 sm:col-span-1">
+            <div class="tilt-card bg-white rounded-3xl p-5 border border-rose-100 shadow-studio">
+              <div class="w-11 h-11 rounded-2xl bg-gray-900 text-white flex items-center justify-center mb-3.5 font-display font-extrabold text-lg">
+                Dr
+              </div>
+              <h3 class="font-display font-bold text-base text-gray-950">DaVinci Resolve</h3>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-gray-500">Basic</span>
+              <div class="mt-3 h-1.5 w-full bg-gray-100 rounded-full overflow-hidden">
+                <div class="h-full bg-gray-800 rounded-full w-[65%]"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Video Editing & Motion Graphics Core Capabilities Pills -->
+        <div class="mt-8 p-6 rounded-3xl bg-white/90 border border-rose-100 shadow-studio">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-crimson-600">Video Editing & Motion Graphics</span>
+              <h3 class="font-display font-bold text-lg text-gray-950 mt-0.5">Post-Production Specialties</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-50 text-gray-900 text-xs font-bold border border-rose-200/70">
+                <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-crimson-600"></i> Short-form Content Editing
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-50 text-gray-900 text-xs font-bold border border-rose-200/70">
+                <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-crimson-600"></i> Talking Head Editing
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-50 text-gray-900 text-xs font-bold border border-rose-200/70">
+                <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-crimson-600"></i> Documentary & Event Editing
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-50 text-gray-900 text-xs font-bold border border-rose-200/70">
+                <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-crimson-600"></i> Motion Graphics
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-50 text-gray-900 text-xs font-bold border border-rose-200/70">
+                <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-crimson-600"></i> Color Correction & Audio Enhancement
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- AI Workflow Badges -->
+        <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-gray-400">AI Workflow:</span>
+          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-rose-200 text-xs font-bold text-gray-900 shadow-sm">
+            <i data-lucide="bot" class="w-3.5 h-3.5 text-crimson-600"></i> ChatGPT
+          </span>
+          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-rose-200 text-xs font-bold text-gray-900 shadow-sm">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-crimson-600"></i> Google Gemini
+          </span>
+          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-rose-200 text-xs font-bold text-gray-900 shadow-sm">
+            <i data-lucide="zap" class="w-3.5 h-3.5 text-crimson-600"></i> AI-Assisted Content Workflow
+          </span>
+        </div>
+
+        <!-- 4 Digital Marketing Cards -->
+        <div class="mt-20">
+          <div class="text-center max-w-2xl mx-auto mb-10">
+            <span class="text-xs font-extrabold uppercase tracking-widest text-crimson-600">
+              Creative Storytelling + Audience Insight
+            </span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-gray-950 mt-1">
+              Digital <span class="text-crimson-600">Marketing</span>
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="tilt-wrapper">
+              <div class="tilt-card bg-white rounded-3xl p-6 border border-rose-100 shadow-studio h-full">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-crimson-500 to-crimson-700 text-white flex items-center justify-center mb-4 shadow-sm">
+                  <i data-lucide="megaphone" class="w-5 h-5"></i>
+                </div>
+                <h3 class="font-display font-bold text-lg text-gray-950">Content Strategy & Social Media Marketing</h3>
+                <p class="text-xs sm:text-sm text-gray-600 mt-2 leading-relaxed">
+                  High-retention social content systems engineered for organic reach and sustained brand authority.
+                </p>
+              </div>
+            </div>
+
+            <div class="tilt-wrapper">
+              <div class="tilt-card bg-white rounded-3xl p-6 border border-rose-100 shadow-studio h-full">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-crimson-500 to-crimson-700 text-white flex items-center justify-center mb-4 shadow-sm">
+                  <i data-lucide="search" class="w-5 h-5"></i>
+                </div>
+                <h3 class="font-display font-bold text-lg text-gray-950">Search Engine Optimization (SEO)</h3>
+                <p class="text-xs sm:text-sm text-gray-600 mt-2 leading-relaxed">
+                  Search-driven video titles, tags, retention structures, and web SEO optimization for discoverability.
+                </p>
+              </div>
+            </div>
+
+            <div class="tilt-wrapper">
+              <div class="tilt-card bg-white rounded-3xl p-6 border border-rose-100 shadow-studio h-full">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-crimson-500 to-crimson-700 text-white flex items-center justify-center mb-4 shadow-sm">
+                  <i data-lucide="target" class="w-5 h-5"></i>
+                </div>
+                <h3 class="font-display font-bold text-lg text-gray-950">Meta Ads & Google Ads</h3>
+                <p class="text-xs sm:text-sm text-gray-600 mt-2 leading-relaxed">
+                  Scroll-stopping video ad creatives paired with performance-focused Meta and Google campaign execution.
+                </p>
+              </div>
+            </div>
+
+            <div class="tilt-wrapper">
+              <div class="tilt-card bg-white rounded-3xl p-6 border border-rose-100 shadow-studio h-full">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-crimson-500 to-crimson-700 text-white flex items-center justify-center mb-4 shadow-sm">
+                  <i data-lucide="trending-up" class="w-5 h-5"></i>
+                </div>
+                <h3 class="font-display font-bold text-lg text-gray-950">Market Analysis & Content Performance</h3>
+                <p class="text-xs sm:text-sm text-gray-600 mt-2 leading-relaxed">
+                  Audience retention diagnostics, hook testing, and competitor insights to maximize viewer conversion.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. MY JOURNEY & WORK EXPERIENCE -->
+    <section id="journey" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-white/75 border-t border-rose-100">
+      <div class="max-w-7xl mx-auto reveal-up">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-crimson-600">Experience & Education</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-gray-950 mt-1">
+            My <span class="text-crimson-600">Journey</span>
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Left: Profile Summary & Education Card -->
+          <div class="lg:col-span-5 space-y-6">
+            <div class="tilt-wrapper">
+              <div class="tilt-card glass-panel rounded-3xl p-6 sm:p-8 border border-rose-200 shadow-studio-lg">
+                <div class="flex items-center gap-4">
+                  <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden bg-gradient-to-br from-crimson-500 to-crimson-700 border-2 border-crimson-500/80 shadow-md shrink-0 flex items-center justify-center relative">
+                    <img
+                      src="https://drive.google.com/thumbnail?id=1Tj1qQYkhe-gEsXZi6j1CGjoRnAN_JoJ3&sz=w400"
+                      alt="Abidul Islam"
+                      onerror="this.onerror=null; this.src='https://placehold.co/200x200/E11D48/FFFFFF?text=Abidul';"
+                      class="w-full h-full object-cover object-center"
+                    />
+                  </div>
+                  <div>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-crimson-600">Creative Video Editor & Marketer</span>
+                    <h3 class="font-display font-extrabold text-2xl text-gray-950">Abidul Islam</h3>
+                    <p class="text-xs font-bold text-gray-500 flex items-center gap-1 mt-0.5">
+                      <i data-lucide="map-pin" class="w-3.5 h-3.5 text-crimson-600"></i>
+                      Faridpur, Bangladesh
+                    </p>
+                  </div>
+                </div>
+
+                <p class="mt-5 text-sm text-gray-600 leading-relaxed">
+                  Creative Video Editor & Digital Marketing Specialist with 3+ years of practical experience in video editing, SEO, digital marketing, and content strategy. Skilled in creating performance-driven short-form content, documentaries, promotional videos, and social media campaigns.
+                </p>
+
+                <div class="mt-6 pt-5 border-t border-rose-100">
+                  <span class="text-xs font-extrabold uppercase tracking-wider text-gray-400 block mb-2.5">Core Strengths & Languages</span>
+                  <div class="flex flex-wrap gap-2">
+                    <span class="px-3 py-1 rounded-lg bg-rose-50 text-crimson-700 text-xs font-bold">Client Communication</span>
+                    <span class="px-3 py-1 rounded-lg bg-rose-50 text-crimson-700 text-xs font-bold">Project Management</span>
+                    <span class="px-3 py-1 rounded-lg bg-rose-50 text-crimson-700 text-xs font-bold">Team Collaboration</span>
+                    <span class="px-3 py-1 rounded-lg bg-gray-100 text-gray-700 text-xs font-bold">Bangla (Native)</span>
+                    <span class="px-3 py-1 rounded-lg bg-gray-100 text-gray-700 text-xs font-bold">English (Working Proficiency)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Education Card -->
+            <div class="bg-white rounded-3xl p-6 sm:p-7 border border-rose-100 shadow-studio">
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-10 h-10 rounded-xl bg-rose-50 text-crimson-600 flex items-center justify-center shrink-0">
+                  <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <span class="text-xs font-extrabold uppercase tracking-wider text-crimson-600">Session: 2022 – 2026</span>
+                  <h4 class="font-display font-extrabold text-lg text-gray-950">Education</h4>
+                </div>
+              </div>
+              <h5 class="font-display font-bold text-base text-gray-900">
+                Diploma in Engineering (Computer Science & Technology)
+              </h5>
+              <p class="text-xs sm:text-sm text-gray-600 mt-1">
+                Faridpur Polytechnic Institute
+              </p>
+            </div>
+          </div>
+
+          <!-- Right: Work Experience Cards -->
+          <div class="lg:col-span-7 space-y-4">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="w-2.5 h-2.5 rounded-full bg-crimson-600"></span>
+              <h3 class="font-display font-extrabold text-sm uppercase tracking-wider text-gray-700">
+                Work Experience & Collaborations
+              </h3>
+            </div>
+
+            <!-- 1. Songjog Foundation -->
+            <div class="bg-white rounded-3xl p-5 sm:p-6 border border-rose-100 shadow-studio hover:border-rose-300 transition-colors">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <h4 class="font-display font-extrabold text-lg text-gray-950">Songjog Foundation</h4>
+                <span class="px-3 py-1 rounded-lg bg-crimson-600 text-white text-xs font-extrabold">Video Editor</span>
+              </div>
+              <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                Edited documentary features, field stories, and social impact reels highlighting humanitarian initiatives and community care programs.
+              </p>
+            </div>
+
+            <!-- 2. Charulata (চারুলতা) -->
+            <div class="bg-white rounded-3xl p-5 sm:p-6 border border-rose-100 shadow-studio hover:border-rose-300 transition-colors">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <h4 class="font-display font-extrabold text-lg text-gray-950">Charulata (চারুলতা)</h4>
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-1 rounded-lg bg-rose-50 text-crimson-700 text-xs font-bold">6–7 Months</span>
+                  <span class="px-3 py-1 rounded-lg bg-crimson-600 text-white text-xs font-extrabold">Video Editor</span>
+                </div>
+              </div>
+              <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                Edited creative video content, visual storytelling pieces, and engaging social media productions tailored for audience retention.
+              </p>
+            </div>
+
+            <!-- 3. ASB Network -->
+            <div class="bg-white rounded-3xl p-5 sm:p-6 border border-rose-100 shadow-studio hover:border-rose-300 transition-colors">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <h4 class="font-display font-extrabold text-lg text-gray-950">ASB Network <span class="text-xs font-semibold text-gray-500">(Internet Service Provider, Faridpur)</span></h4>
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-1 rounded-lg bg-rose-50 text-crimson-700 text-xs font-bold">6 Months</span>
+                  <span class="px-3 py-1 rounded-lg bg-gray-950 text-white text-xs font-extrabold">Marketing Management</span>
+                </div>
+              </div>
+              <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                Led digital marketing management, local brand awareness campaigns, promotional video content, and customer acquisition strategy.
+              </p>
+            </div>
+
+            <!-- 4. Computer City Plus -->
+            <div class="bg-white rounded-3xl p-5 sm:p-6 border border-rose-100 shadow-studio hover:border-rose-300 transition-colors">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <h4 class="font-display font-extrabold text-lg text-gray-950">Computer City Plus</h4>
+                <span class="px-3 py-1 rounded-lg bg-gray-950 text-white text-xs font-extrabold">Marketing Specialist</span>
+              </div>
+              <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                Executed promotional campaigns, tech product showcase creatives, and targeted social media marketing to drive retail growth.
+              </p>
+            </div>
+
+            <!-- 5. Creative Collaborations & Freelance -->
+            <div class="bg-gradient-to-br from-rose-50/90 via-white to-rose-50/60 rounded-3xl p-5 sm:p-6 border border-rose-200 shadow-studio">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <h4 class="font-display font-extrabold text-lg text-gray-950">Creative Collaborations & Freelance</h4>
+                <span class="px-3 py-1 rounded-lg bg-crimson-600 text-white text-xs font-extrabold">Video Editor & Digital Marketer</span>
+              </div>
+              <p class="text-xs sm:text-sm text-gray-700 leading-relaxed">
+                Edited high-retention videos for <strong class="text-gray-950">Montage Motion</strong>, <strong class="text-gray-950">Chaiwala</strong>, <strong class="text-gray-950">Apple Box</strong>, and diverse <strong class="text-crimson-700">content creators & influencers</strong>, helping their channels achieve <strong class="text-crimson-700">millions of organic views</strong> across digital platforms.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. LUMINOUS CORAL-CRIMSON CONTACT OUTRO BANNER -->
+    <section id="contact" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto reveal-up">
+        <div
+          class="relative rounded-[2rem] overflow-hidden p-8 sm:p-14 lg:p-16 text-center text-white shadow-studio-lg"
+          style="background: radial-gradient(circle at 50% 35%, #FF5A65 0%, #E11D48 52%, #991B1B 100%);"
+        >
+          <!-- Decorative Orbital Rings & Sparkles -->
+          <div class="w-64 h-64 rounded-full border border-white/25 absolute -top-24 -right-24 pointer-events-none"></div>
+          <div class="w-64 h-64 rounded-full border border-white/25 absolute -bottom-24 -left-24 pointer-events-none"></div>
+
+          <div class="relative z-10 max-w-3xl mx-auto">
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md text-xs font-extrabold uppercase tracking-widest mb-5">
+              <span class="w-2 h-2 rounded-full bg-white animate-ping"></span>
+              Open for Projects & Brand Retainers
+            </span>
+
+            <h2 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl tracking-tight">
+              Let’s Create Something Great
+            </h2>
+            <p class="mt-4 text-rose-100 text-sm sm:text-lg max-w-xl mx-auto">
+              Ready to elevate your content with high-retention video editing and digital marketing? Copy my email or send a quick project brief below.
+            </p>
+
+            <!-- One-Click Copy Email Pill + Interactive Modal Trigger -->
+            <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+              <button
+                onclick="copyEmailAddress()"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-6 py-4 rounded-2xl bg-white text-gray-950 font-bold text-sm sm:text-base shadow-lg hover:bg-rose-50 transition-all"
+              >
+                <i data-lucide="send" class="w-5 h-5 text-crimson-600"></i>
+                <span>abidulislamaabid.info@gmail.com</span>
+                <span id="copy-badge" class="text-[11px] font-extrabold uppercase px-2 py-0.5 rounded bg-rose-100 text-crimson-700">Copy</span>
+              </button>
+
+              <button
+                onclick="openContactModal()"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-gray-950 hover:bg-gray-900 text-white font-bold text-sm sm:text-base shadow-lg transition-all"
+              >
+                <i data-lucide="message-square" class="w-5 h-5 text-rose-300"></i>
+                <span>Send Project Brief</span>
+              </button>
+            </div>
+
+            <!-- Phone & Location Pills -->
+            <div class="mt-6 flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm font-bold">
+              <a href="tel:+8801721059860" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md transition-colors">
+                <i data-lucide="phone" class="w-4 h-4"></i>
+                01721059860
+              </a>
+              <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/15 backdrop-blur-md">
+                <i data-lucide="map-pin" class="w-4 h-4"></i>
+                Faridpur, Bangladesh
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-rose-100 py-8 px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-gray-500">
+      <div class="flex items-center gap-2 font-extrabold text-gray-950">
+        <span class="w-2.5 h-2.5 rounded-full bg-crimson-600"></span>
+        <span>ABIDUL ISLAM • CREATIVE VIDEO EDITOR & DIGITAL MARKETING SPECIALIST</span>
+      </div>
+      <p>© 2026 Abidul Islam. All rights reserved.</p>
+      <a href="https://drive.google.com/drive/folders/1M1jh0hgAljJnFlue-B-4Wb-LcWy0eY9Q" target="_blank" rel="noopener noreferrer" class="font-bold text-crimson-600 hover:underline">
+        Google Drive Archive ↗
+      </a>
+    </div>
+  </footer>
+
+  <!-- FULLSCREEN VIDEO MODAL -->
+  <div id="video-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-gray-950/85 backdrop-blur-md">
+    <div class="bg-white rounded-3xl max-w-5xl w-full overflow-hidden shadow-2xl border border-rose-200">
+      <div class="px-5 py-4 flex items-center justify-between border-b border-gray-100">
+        <div>
+          <h3 id="modal-video-title" class="font-display font-bold text-base sm:text-lg text-gray-950">Video Preview</h3>
+          <p id="modal-video-desc" class="text-xs text-gray-500">Google Drive Stream</p>
+        </div>
+        <button onclick="closeFullscreenModal()" class="p-2 rounded-xl bg-rose-50 hover:bg-crimson-600 text-gray-800 hover:text-white transition-colors">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="aspect-video bg-black w-full">
+        <iframe id="modal-video-iframe" src="" class="w-full h-full border-0" allow="autoplay; fullscreen" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE PROJECT INQUIRY MODAL -->
+  <div id="contact-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-gray-950/70 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-rose-200 relative">
+      <button onclick="closeContactModal()" class="absolute top-5 right-5 p-2 rounded-xl bg-rose-50 hover:bg-crimson-600 text-gray-700 hover:text-white transition-colors">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <span class="text-xs font-extrabold uppercase tracking-wider text-crimson-600">Start a Collaboration</span>
+      <h3 class="font-display font-extrabold text-2xl text-gray-950 mt-1">Work With Abidul Islam</h3>
+      <p class="text-xs sm:text-sm text-gray-600 mt-1">
+        Select your video category and share your brief or raw footage link.
+      </p>
+
+      <form id="inquiry-form" class="mt-5 space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1">Your Name / Brand</label>
+          <input type="text" id="inq-name" required placeholder="e.g. Sarah Jenkins • Creator" class="w-full px-4 py-2.5 rounded-xl border border-rose-200 focus:outline-none focus:ring-2 focus:ring-crimson-500 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1">Category Needed</label>
+          <select id="inq-category" class="w-full px-4 py-2.5 rounded-xl border border-rose-200 focus:outline-none focus:ring-2 focus:ring-crimson-500 text-sm bg-white">
+            <option>Short-Form Edit Sample (Reels / Shorts / TikTok)</option>
+            <option>Talking Head Video</option>
+            <option>Faceless Documentary / Social Storytelling</option>
+            <option>Brand / Real Estate / Commercial Promo</option>
+            <option>Podcast / Documentary / Corporate / Event Film</option>
+            <option>Monthly Editing + Digital Marketing Retainer</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1">Project Details & Footage Link</label>
+          <textarea id="inq-notes" rows="3" required placeholder="Describe your style, turnaround needs, or paste a Google Drive link..." class="w-full px-4 py-2.5 rounded-xl border border-rose-200 focus:outline-none focus:ring-2 focus:ring-crimson-500 text-sm"></textarea>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
+          <button type="submit" class="flex-1 py-3 px-5 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2">
+            <i data-lucide="send" class="w-4 h-4"></i>
+            Send via Email
+          </button>
+          <a href="https://wa.me/8801721059860" target="_blank" rel="noopener noreferrer" class="py-3 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            WhatsApp
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification Box -->
+  <div id="toast-box" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-gray-950 text-white px-5 py-3 rounded-2xl shadow-xl border border-rose-500/40 flex items-center gap-3 text-sm font-bold">
+      <span class="w-2.5 h-2.5 rounded-full bg-crimson-500"></span>
+      <span id="toast-message">Action completed!</span>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. ALL 11 DEDICATED CATEGORY SAMPLES FROM ABIDUL ISLAM'S GOOGLE DRIVE
+    // =========================================================================
+    const categorySamples = [
+      // 7 VERTICAL (9:16) SAMPLES
+      {
+        num: '01',
+        category: 'Short-Form Edit Sample',
+        title: 'Dynamic Viral Shorts Cut',
+        aspect: 'vertical',
+        aspectLabel: '9:16 VERTICAL',
+        embedUrl: 'https://drive.google.com/file/d/1wrDA7jHiiGhwpvzAkHuVLPwWTb7ANXwA/preview',
+        driveUrl: 'https://drive.google.com/file/d/1wrDA7jHiiGhwpvzAkHuVLPwWTb7ANXwA/view?usp=sharing',
+        desc: 'High-energy vertical short crafted with 1.5s visual hooks, punch-in zooms, rhythmic SFX layering, and animated captions.',
+        tags: ['Viral Hook', 'Speed Ramp', 'SFX Sync', 'Dynamic Subtitles']
+      },
+      {
+        num: '02',
+        category: 'Talking Head Video',
+        title: 'High-Retention Talking Head',
+        aspect: 'vertical',
+        aspectLabel: '9:16 VERTICAL',
+        embedUrl: 'https://drive.google.com/file/d/1lcL60lgbPQM07oZ1TDPzBRXznNf8sri4/preview',
+        driveUrl: 'https://drive.google.com/file/d/1lcL60lgbPQM07oZ1TDPzBRXznNf8sri4/view?usp=sharing',
+        desc: 'Creator-focused talking-head edit featuring pattern-interrupt B-roll cutaways, crisp vocal EQ, and kinetic word-by-word typography.',
+        tags: ['Talking Head', 'B-Roll Overlays', 'Vocal EQ', 'Kinetic Captions']
+      },
+      {
+        num: '03',
+        category: 'Faceless Documentary',
+        title: 'Cinematic Faceless Storytelling',
+        aspect: 'vertical',
+        aspectLabel: '9:16 VERTICAL',
+        embedUrl: 'https://drive.google.com/file/d/1DLw1LsJ-F-1zG-TabO2kmqBiBonHvJ7o/preview',
+        driveUrl: 'https://drive.google.com/file/d/1DLw1LsJ-F-1zG-TabO2kmqBiBonHvJ7o/view?usp=sharing',
+        desc: 'Engaging faceless narrative blending map highlights, archival textures, parallax motion graphics, and dramatic sound risers.',
+        tags: ['Faceless Story', 'Motion Graphics', 'Map Zooms', 'Tension SFX']
+      },
+      {
+        num: '04',
+        category: 'Social Media Storytelling',
+        title: 'Narrative Hook & Pacing Reel',
+        aspect: 'vertical',
+        aspectLabel: '9:16 VERTICAL',
+        embedUrl: 'https://drive.google.com/file/d/13KqWSrKObOQFfMWahj9rJL6BBiYq43Nl/preview',
+        driveUrl: 'https://drive.google.com/file/d/13KqWSrKObOQFfMWahj9rJL6BBiYq43Nl/view?usp=sharing',
+        desc: 'Emotion-driven social storytelling built around seamless match cuts, musical build-ups, and strong audience retention pacing.',
+        tags: ['Story Pacing', 'Match Cuts', 'Color Grade', 'Retention Arc']
+      },
+      {
+        num: '05',
+        category: 'Brand & Social Promo',
+        title: 'Commercial Brand Campaign Reel',
+        aspect: 'vertical',
+        aspectLabel: '9:16 VERTICAL',
+        embedUrl: 'https://drive.google.com/file/d/1Bdv3tTn6FWhNS0GqMaNBK92Dhghbr7Kt/preview',
+        driveUrl: 'https://drive.google.com/file/d/1Bdv3tTn6FWhNS0GqMaNBK92Dhghbr7Kt/view?usp=sharing',
+        desc: 'Conversion-focused commercial social ad designed for Meta & Instagram campaigns with clear value callouts and bold CTA framing.',
+        tags: ['Brand Promo', 'Meta Ad Creative', 'Callout Badges', 'Beat Sync']
+      },
+      {
+        num: '06',
+        category: 'Real Estate Showcase',
+        title: 'Architectural Property Tour Cut',
+        aspect: 'vertical',
+        aspectLabel: '9:16 VERTICAL',
+        embedUrl: 'https://drive.google.com/file/d/12EgFwgiy_HkeNV1ureJi7GH5V4vVoJ5l/preview',
+        driveUrl: 'https://drive.google.com/file/d/12EgFwgiy_HkeNV1ureJi7GH5V4vVoJ5l/view?usp=sharing',
+        desc: 'Smooth stabilized property walkthrough enhanced with beat-synced speed ramps, clean feature callouts, and warm architectural LUTs.',
+        tags: ['Real Estate', 'Speed Ramping', 'Feature Callouts', 'LUT Grading']
+      },
+      {
+        num: '07',
+        category: 'Local Commercial Promo',
+        title: 'Mobile Shop Promotional Short',
+        aspect: 'vertical',
+        aspectLabel: '9:16 VERTICAL',
+        embedUrl: 'https://drive.google.com/file/d/1Twj-QqhXaVKfQ-dH6iIMLmAvqdb7EvB6/preview',
+        driveUrl: 'https://drive.google.com/file/d/1Twj-QqhXaVKfQ-dH6iIMLmAvqdb7EvB6/view?usp=sharing',
+        desc: 'High-impact local retail promo highlighting product angles, offer badges, energetic transitions, and crisp Bangla/English captions.',
+        tags: ['Retail Promo', 'Offer Graphics', 'Product Cuts', 'Social Ad']
+      },
+
+      // 4 WIDESCREEN (16:9) SAMPLES
+      {
+        num: '08',
+        category: 'Documentary Production',
+        title: 'Songjog Care Home Documentary',
+        aspect: 'widescreen',
+        aspectLabel: '16:9 WIDESCREEN',
+        embedUrl: 'https://drive.google.com/file/d/1GZBNiWFcl8ky6-wvzYQnW6ahCwGHj8cv/preview',
+        driveUrl: 'https://drive.google.com/file/d/1GZBNiWFcl8ky6-wvzYQnW6ahCwGHj8cv/view?usp=sharing',
+        desc: 'Heartfelt documentary storytelling combining interview A-roll, atmospheric B-roll sequences, clean lower-thirds, and balanced dialogue audio.',
+        tags: ['Documentary', 'Story Arc', 'Lower Thirds', 'Dialogue Mix']
+      },
+      {
+        num: '09',
+        category: 'Podcast Editing',
+        title: 'Multi-Cam Podcast Episode Cut',
+        aspect: 'widescreen',
+        aspectLabel: '16:9 WIDESCREEN',
+        embedUrl: 'https://drive.google.com/file/d/1PKdsOnS-0WiQ7m0bhtTKcmwN5WHvQgO0/preview',
+        driveUrl: 'https://drive.google.com/file/d/1PKdsOnS-0WiQ7m0bhtTKcmwN5WHvQgO0/view?usp=sharing',
+        desc: 'Polished multi-camera podcast edit with active-speaker switching, studio vocal noise reduction, intro trailer hook, and topic overlays.',
+        tags: ['Multi-Cam Sync', 'Audio Mastering', 'Podcast Hook', 'Topic Overlays']
+      },
+      {
+        num: '10',
+        category: 'Corporate & Office Film',
+        title: 'Studio & Office Showcase',
+        aspect: 'widescreen',
+        aspectLabel: '16:9 WIDESCREEN',
+        embedUrl: 'https://drive.google.com/file/d/1R0rr849hBF9te7txSl842ftEsRZOZwCn/preview',
+        driveUrl: 'https://drive.google.com/file/d/1R0rr849hBF9te7txSl842ftEsRZOZwCn/view?usp=sharing',
+        desc: 'Corporate brand film showcasing modern creative studio culture, client workflows, clean motion titles, and crisp color grading.',
+        tags: ['Corporate Film', 'Studio Culture', 'Motion Titles', 'Brand Identity']
+      },
+      {
+        num: '11',
+        category: 'Wedding & Event Film',
+        title: 'Cinematic Wedding Highlights',
+        aspect: 'widescreen',
+        aspectLabel: '16:9 WIDESCREEN',
+        embedUrl: 'https://drive.google.com/file/d/1cHH7XfTZfgx8_hWYU7zARNK3K9fQNS1a/preview',
+        driveUrl: 'https://drive.google.com/file/d/1cHH7XfTZfgx8_hWYU7zARNK3K9fQNS1a/view?usp=sharing',
+        desc: 'Emotional cinematic event highlight film crafted with romantic color grading, slow-motion key moments, and orchestral musical pacing.',
+        tags: ['Wedding Film', 'Cinematic Grade', 'Slow Motion', 'Event Highlights']
+      }
+    ];
+
+    // =========================================================================
+    // 2. INTERACTIVE 3D ORBITAL ARC CATEGORY SWITCHER (ALL 11 CATEGORIES)
+    // =========================================================================
+    let currentOrbitalIdx = 0;
+
+    function renderOrbitalStage(index) {
+      currentOrbitalIdx = (index + categorySamples.length) % categorySamples.length;
+      const item = categorySamples[currentOrbitalIdx];
+
+      const pillsContainer = document.getElementById('orbital-pills-container');
+      pillsContainer.innerHTML = categorySamples.map((cat, idx) => {
+        const active = idx === currentOrbitalIdx;
+        return `
+          <button
+            onclick="renderOrbitalStage(${idx})"
+            class="orbital-node px-3.5 py-2 rounded-xl text-xs font-bold border transition-all ${
+              active
+                ? 'bg-gradient-to-r from-crimson-500 to-crimson-700 text-white border-crimson-500 shadow-studio scale-105'
+                : 'bg-white/90 hover:bg-rose-50 text-gray-800 border-rose-200/80 shadow-sm'
+            }"
+          >
+            <span class="font-mono mr-1 ${active ? 'text-rose-200' : 'text-crimson-600'}">${cat.num}.</span>
+            ${cat.category}
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('orbital-counter').textContent = item.num;
+      document.getElementById('stage-index-tag').textContent = `${item.num} / 11`;
+      document.getElementById('stage-category-tag').textContent = item.category;
+      document.getElementById('stage-aspect-tag').textContent = item.aspectLabel;
+      document.getElementById('stage-title').textContent = item.title;
+      document.getElementById('stage-description').textContent = item.desc;
+      document.getElementById('stage-drive-link').href = item.driveUrl;
+
+      document.getElementById('stage-tags').innerHTML = item.tags.map(t => `
+        <span class="px-3 py-1 rounded-xl bg-white border border-rose-200 text-xs font-bold text-gray-800 shadow-sm">
+          ${t}
+        </span>
+      `).join('');
+
+      const frameWrapper = document.getElementById('stage-frame-wrapper');
+      if (item.aspect === 'vertical') {
+        frameWrapper.className = 'w-full max-w-[310px] aspect-[9/16] rounded-2xl overflow-hidden bg-gray-950 shadow-studio border-2 border-white transition-all duration-300';
+      } else {
+        frameWrapper.className = 'w-full aspect-video rounded-2xl overflow-hidden bg-gray-950 shadow-studio border-2 border-white transition-all duration-300';
+      }
+
+      document.getElementById('stage-iframe').src = item.embedUrl;
+      document.getElementById('stage-expand-btn').onclick = () => {
+        openFullscreenModal(item.embedUrl, `${item.category}: ${item.title}`, item.desc);
+      };
+    }
+
+    document.getElementById('orbital-prev').addEventListener('click', () => {
+      renderOrbitalStage(currentOrbitalIdx - 1);
+    });
+    document.getElementById('orbital-next').addEventListener('click', () => {
+      renderOrbitalStage(currentOrbitalIdx + 1);
+    });
+
+    // =========================================================================
+    // 3. BENTO SHOWCASE GRID (ALL 11 CATEGORIES: 7 VERTICAL + 4 WIDESCREEN)
+    // =========================================================================
+    function renderBentoShowcase() {
+      const verticalItems = categorySamples.filter(c => c.aspect === 'vertical');
+      const widescreenItems = categorySamples.filter(c => c.aspect === 'widescreen');
+
+      const verticalGrid = document.getElementById('vertical-bento-grid');
+      verticalGrid.innerHTML = verticalItems.map(item => `
+        <article class="tilt-wrapper">
+          <div class="tilt-card bg-white rounded-3xl p-3.5 border border-rose-100 shadow-studio hover:shadow-studio-lg flex flex-col justify-between h-full">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5 px-1">
+                <span class="px-2.5 py-0.5 rounded-md bg-rose-50 text-crimson-700 text-[10px] font-extrabold uppercase tracking-wider truncate">
+                  ${item.num}. ${item.category}
+                </span>
+                <span class="text-[10px] font-mono font-bold text-gray-400 shrink-0">9:16</span>
+              </div>
+
+              <div class="relative rounded-2xl overflow-hidden bg-gray-950 aspect-[9/16] border border-rose-100">
+                <iframe
+                  src="${item.embedUrl}"
+                  class="w-full h-full border-0"
+                  allow="autoplay; fullscreen"
+                  allowfullscreen
+                  loading="lazy"
+                  title="${item.title}"
+                ></iframe>
+              </div>
+
+              <h4 class="font-display font-extrabold text-base text-gray-950 mt-3 leading-snug">
+                ${item.title}
+              </h4>
+              <p class="text-xs text-gray-600 mt-1 line-clamp-2 leading-relaxed">
+                ${item.desc}
+              </p>
+            </div>
+
+            <div class="mt-3.5 pt-3 border-t border-gray-100 flex items-center justify-between gap-2">
+              <button
+                onclick="openFullscreenModal('${item.embedUrl}', '${item.category.replace(/'/g, "\\'")}: ${item.title.replace(/'/g, "\\'")}', '${item.desc.replace(/'/g, "\\'")}')"
+                class="flex-1 py-2 px-3 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white text-xs font-bold transition-colors flex items-center justify-center gap-1.5 shadow-sm"
+              >
+                <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                Expand Video
+              </button>
+              <a
+                href="${item.driveUrl}"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Open in Google Drive"
+                class="p-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-crimson-700 border border-rose-200 transition-colors"
+              >
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      const widescreenGrid = document.getElementById('widescreen-bento-grid');
+      widescreenGrid.innerHTML = widescreenItems.map(item => `
+        <article class="tilt-wrapper">
+          <div class="tilt-card bg-white rounded-3xl p-4 sm:p-5 border border-rose-100 shadow-studio hover:shadow-studio-lg flex flex-col justify-between h-full">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3 px-1">
+                <span class="px-2.5 py-1 rounded-lg bg-rose-50 text-crimson-700 text-[11px] font-extrabold uppercase tracking-wider">
+                  ${item.num}. ${item.category}
+                </span>
+                <span class="text-xs font-mono font-bold text-gray-400">16:9 WIDESCREEN</span>
+              </div>
+
+              <div class="relative rounded-2xl overflow-hidden bg-gray-950 aspect-video border border-rose-100">
+                <iframe
+                  src="${item.embedUrl}"
+                  class="w-full h-full border-0"
+                  allow="autoplay; fullscreen"
+                  allowfullscreen
+                  loading="lazy"
+                  title="${item.title}"
+                ></iframe>
+              </div>
+
+              <h4 class="font-display font-extrabold text-lg sm:text-xl text-gray-950 mt-3.5">
+                ${item.title}
+              </h4>
+              <p class="text-xs sm:text-sm text-gray-600 mt-1.5 leading-relaxed">
+                ${item.desc}
+              </p>
+            </div>
+
+            <div class="mt-4 pt-3.5 border-t border-gray-100 flex items-center justify-between gap-2">
+              <div class="flex flex-wrap gap-1.5">
+                ${item.tags.slice(0, 3).map(tag => `
+                  <span class="px-2.5 py-1 rounded-lg bg-gray-100 text-gray-700 text-[11px] font-bold">${tag}</span>
+                `).join('')}
+              </div>
+
+              <div class="flex items-center gap-2 shrink-0">
+                <button
+                  onclick="openFullscreenModal('${item.embedUrl}', '${item.category.replace(/'/g, "\\'")}: ${item.title.replace(/'/g, "\\'")}', '${item.desc.replace(/'/g, "\\'")}')"
+                  class="py-2 px-3.5 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white text-xs font-bold transition-colors flex items-center gap-1.5 shadow-sm"
+                >
+                  <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                  Expand
+                </button>
+                <a
+                  href="${item.driveUrl}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="Open in Google Drive"
+                  class="p-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-crimson-700 border border-rose-200 transition-colors"
+                >
+                  <i data-lucide="external-link" class="w-4 h-4"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      if (typeof lucide !== 'undefined') {
+        lucide.createIcons();
+      }
+      attach3DTiltListeners();
+    }
+
+    // Bento Format Filter Controls
+    const bentoFilterBtns = document.querySelectorAll('.bento-filter-btn');
+    bentoFilterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.filter;
+        bentoFilterBtns.forEach(b => {
+          b.classList.remove('bg-crimson-600', 'text-white', 'shadow-sm');
+          b.classList.add('bg-white', 'text-gray-700', 'border', 'border-rose-200');
+        });
+        btn.classList.remove('bg-white', 'text-gray-700', 'border', 'border-rose-200');
+        btn.classList.add('bg-crimson-600', 'text-white', 'shadow-sm');
+
+        const vSec = document.getElementById('vertical-bento-section');
+        const wSec = document.getElementById('widescreen-bento-section');
+        if (mode === 'all') {
+          vSec.classList.remove('hidden');
+          wSec.classList.remove('hidden');
+        } else if (mode === 'vertical') {
+          vSec.classList.remove('hidden');
+          wSec.classList.add('hidden');
+        } else if (mode === 'widescreen') {
+          vSec.classList.add('hidden');
+          wSec.classList.remove('hidden');
+        }
+      });
+    });
+
+    // =========================================================================
+    // 4. 3D PERSPECTIVE TILT INTERACTION ON CARDS
+    // =========================================================================
+    function attach3DTiltListeners() {
+      const cards = document.querySelectorAll('.tilt-card');
+      cards.forEach(card => {
+        if (card.dataset.tiltBound) return;
+        card.dataset.tiltBound = 'true';
+
+        card.addEventListener('mousemove', (e) => {
+          if (window.innerWidth < 768) return;
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+          const rotateX = ((y - centerY) / centerY) * -4;
+          const rotateY = ((x - centerX) / centerX) * 4;
+          card.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
+        });
+
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'rotateX(0deg) rotateY(0deg)';
+        });
+      });
+    }
+
+    // =========================================================================
+    // 5. MODALS, ONE-CLICK COPY & TOAST HELPERS
+    // =========================================================================
+    const videoModal = document.getElementById('video-modal');
+    const modalIframe = document.getElementById('modal-video-iframe');
+    const modalTitle = document.getElementById('modal-video-title');
+    const modalDesc = document.getElementById('modal-video-desc');
+
+    function openFullscreenModal(url, title, desc) {
+      modalIframe.src = url;
+      modalTitle.textContent = title;
+      modalDesc.textContent = desc;
+      videoModal.classList.remove('hidden');
+      videoModal.classList.add('flex');
+    }
+
+    function closeFullscreenModal() {
+      modalIframe.src = '';
+      videoModal.classList.add('hidden');
+      videoModal.classList.remove('flex');
+    }
+
+    videoModal.addEventListener('click', (e) => {
+      if (e.target === videoModal) closeFullscreenModal();
+    });
+
+    const contactModal = document.getElementById('contact-modal');
+    function openContactModal() {
+      contactModal.classList.remove('hidden');
+      contactModal.classList.add('flex');
+    }
+    function closeContactModal() {
+      contactModal.classList.add('hidden');
+      contactModal.classList.remove('flex');
+    }
+    contactModal.addEventListener('click', (e) => {
+      if (e.target === contactModal) closeContactModal();
+    });
+
+    document.getElementById('inquiry-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('inq-name').value;
+      const category = document.getElementById('inq-category').value;
+      const notes = document.getElementById('inq-notes').value;
+      const subject = encodeURIComponent(`Video Editing Inquiry: ${category} — ${name}`);
+      const body = encodeURIComponent(`Hi Abidul,\n\nName/Brand: ${name}\nCategory: ${category}\n\nProject Brief:\n${notes}\n\nBest regards,\n${name}`);
+      window.location.href = `mailto:abidulislamaabid.info@gmail.com?subject=${subject}&body=${body}`;
+      closeContactModal();
+      showToast('Opening your email client with project brief...');
+    });
+
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      document.getElementById('toast-message').textContent = msg;
+      box.classList.remove('translate-y-24', 'opacity-0');
+      setTimeout(() => {
+        box.classList.add('translate-y-24', 'opacity-0');
+      }, 3200);
+    }
+
+    function copyEmailAddress() {
+      const tempInput = document.createElement('input');
+      tempInput.value = 'abidulislamaabid.info@gmail.com';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      document.getElementById('copy-badge').textContent = 'Copied!';
+      showToast('Copied: abidulislamaabid.info@gmail.com');
+      setTimeout(() => {
+        document.getElementById('copy-badge').textContent = 'Copy';
+      }, 2500);
+    }
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // =========================================================================
+    // 6. THREE.JS 3D FLOATING STUDIO MOTION CANVAS (LIGHT THEME)
+    // =========================================================================
+    function initThreeBackground() {
+      const canvas = document.getElementById('studio-3d-canvas');
+      if (!canvas || typeof THREE === 'undefined') return;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+      camera.position.z = 18;
+
+      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+      const ambientLight = new THREE.AmbientLight(0xffffff, 0.95);
+      scene.add(ambientLight);
+
+      const coralLight = new THREE.DirectionalLight(0xff5a65, 1.2);
+      coralLight.position.set(8, 10, 12);
+      scene.add(coralLight);
+
+      const roseLight = new THREE.DirectionalLight(0xffe4e6, 0.85);
+      roseLight.position.set(-10, -6, 8);
+      scene.add(roseLight);
+
+      const crimsonMat = new THREE.MeshPhysicalMaterial({
+        color: 0xe11d48,
+        roughness: 0.22,
+        metalness: 0.08,
+        transparent: true,
+        opacity: 0.22,
+      });
+
+      const coralMat = new THREE.MeshPhysicalMaterial({
+        color: 0xff5a65,
+        roughness: 0.28,
+        metalness: 0.05,
+        transparent: true,
+        opacity: 0.2,
+      });
+
+      const glassPrism = new THREE.Mesh(new THREE.ConeGeometry(1.45, 2.3, 3), crimsonMat);
+      glassPrism.position.set(-8.6, 4.4, -2);
+      glassPrism.rotation.z = -Math.PI / 2;
+      scene.add(glassPrism);
+
+      const diamondGroup = new THREE.Group();
+      const diamondA = new THREE.Mesh(new THREE.OctahedronGeometry(1.15, 0), coralMat);
+      diamondA.position.set(8.6, 3.8, -2.5);
+      const diamondB = new THREE.Mesh(new THREE.OctahedronGeometry(0.65, 0), crimsonMat);
+      diamondB.position.set(6.8, 5.2, -3.5);
+      diamondGroup.add(diamondA, diamondB);
+      scene.add(diamondGroup);
+
+      const playheadRing = new THREE.Mesh(new THREE.TorusGeometry(1.65, 0.26, 16, 48), crimsonMat);
+      playheadRing.position.set(7.8, -4.6, -4);
+      scene.add(playheadRing);
+
+      let mouseX = 0;
+      let mouseY = 0;
+      window.addEventListener('mousemove', (e) => {
+        mouseX = (e.clientX / window.innerWidth - 0.5) * 1.6;
+        mouseY = (e.clientY / window.innerHeight - 0.5) * 1.6;
+      });
+
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      function animate() {
+        requestAnimationFrame(animate);
+        const t = performance.now() * 0.001;
+
+        glassPrism.rotation.x = t * 0.48;
+        glassPrism.position.y = 4.4 + Math.sin(t * 1.1) * 0.4;
+
+        diamondA.rotation.y = t * 0.65;
+        diamondA.rotation.x = t * 0.35;
+        diamondB.rotation.y = -t * 0.85;
+        diamondB.position.y = 5.2 + Math.cos(t * 1.4) * 0.35;
+
+        playheadRing.rotation.x = 0.65 + Math.sin(t * 0.75) * 0.3;
+        playheadRing.rotation.y = t * 0.42;
+
+        camera.position.x += (mouseX - camera.position.x) * 0.045;
+        camera.position.y += (-mouseY - camera.position.y) * 0.045;
+        camera.lookAt(scene.position);
+
+        renderer.render(scene, camera);
+      }
+      animate();
+    }
+
+    // =========================================================================
+    // 7. INITIALIZE ALL COMPONENTS ON LOAD
+    // =========================================================================
+    window.addEventListener('load', () => {
+      renderOrbitalStage(0);
+      renderBentoShowcase();
+      attach3DTiltListeners();
+      if (typeof lucide !== 'undefined') {
+        lucide.createIcons();
+      }
+      initThreeBackground();
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+          }
+        });
+      }, { threshold: 0.1 });
+
+      document.querySelectorAll('.reveal-up').forEach(el => observer.observe(el));
+    });
+  </script>
+</body>
+</html>
